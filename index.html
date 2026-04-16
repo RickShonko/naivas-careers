@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naivas Careers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2 class="logo">Naivas Careers</h2>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="#">About</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <h1>Build Your Career With Us</h1>
+    <p>Join one of Kenya’s fastest-growing retail chains</p>
+    <button onclick="scrollToJobs()">View Jobs</button>
+</section>
+
+<!-- JOBS SECTION -->
+<section class="jobs" id="jobs">
+    <h2>Open Positions</h2>
+
+    <div class="job-container">
+
+        <div class="job-card">
+            <h3>Cashier</h3>
+            <p>Handle customer payments and receipts.</p>
+            <span>📍 Nairobi  📍 Nakuru</span>
+            <button onclick="viewJob('Cashier')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+            <h3>Store Attendant</h3>
+            <p>Assist customers and manage inventory.</p>
+            <span>📍 Kiambu</span>
+            <button onclick="viewJob('Store Attendant')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+            <h3>IT Support</h3>
+            <p>Maintain systems and troubleshoot issues.</p>
+            <span>📍 Nairobi HQ</span>
+            <button onclick="viewJob('IT Support')">Apply Now</button>
+        </div>
+
+         <div class="job-card">
+            <h3>Clerks</h3>
+            <p>Manage administrative tasks and support operations.</p>
+            <span>📍 Nairobi HQ</span>
+            <button onclick="viewJob('Clerks')">Apply Now</button>
+        </div>
+
+         <div class="job-card">
+            <h3>Casual workers</h3>
+            <p>Assist with various tasks as needed.</p>
+            <span>📍 Nairobi HQ</span>
+            <button onclick="viewJob('Casual workers')">Apply Now</button>
+        </div>
+
+         <div class="job-card">
+            <h3>Riders</h3>
+            <p>Deliver packages to customers.</p>
+            <span>📍 Nairobi HQ</span>
+            <button onclick="viewJob('Riders')">Apply Now</button>
+        </div>
+
+         <div class="job-card">
+            <h3>Cleaners</h3>
+            <p>Maintain cleanliness and hygiene standards.</p>
+            <span>📍 Nairobi HQ</span>
+            <button onclick="viewJob('Cleaners')">Apply Now</button>
+        </div>
+
+         <div class="job-card">
+            <h3>Warehouse Assistant</h3>
+            <p>Support warehouse operations and inventory management.</p>
+            <span>📍 Nairobi HQ</span>
+            <button onclick="viewJob('Warehouse Assistant')">Apply Now</button>
+        </div>
+
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Naivas Supermarket Careers</p>
+</footer>
+
+<script>
+function apply() {
+    window.location.href = "payment.html";
+}
+
+function scrollToJobs() {
+    document.getElementById("jobs").scrollIntoView({ behavior: "smooth" });
+}
+
+function viewJob(job) {
+    window.location.href = "job.html?title=" + encodeURIComponent(job);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Paystack Script -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Naivas Careers</h2>
+</nav>
+
+<section class="jobs">
+    <div class="job-card" style="max-width:700px; margin:auto;">
+
+        <h2 id="jobTitle"></h2>
+
+        <h3>About the Job</h3>
+        <p id="about"></p>
+
+        <h3>Requirements</h3>
+        <ul id="requirements"></ul>
+
+        <h3>What You Will Gain</h3>
+        <ul id="benefits"></ul>
+
+        <hr style="margin:20px 0;">
+
+        <h3>Apply Now</h3>
+
+        <form onsubmit="submitForm(event)">
+            <input type="text" id="name" placeholder="Full Name" required class="input">
+            <input type="text" id="phone" placeholder="Phone Number" required class="input">
+            <input type="text" id="location" placeholder="Location" required class="input">
+            <input type="email" id="email" placeholder="Email Address" required class="input">
+            <input type="file" required class="input">
+            <p>Due to the scale of our organization and our commitment to making this opportunity accessible, the standard medical assessment fee of KSh 2,400 has been significantly reduced. 
+                Applicants will only be required to pay a subsidized fee of <strong>KSh 300</strong> (fully refundable) as part of the application process. 
+                This fee is <strong>fully refundable</strong> in the event that an applicant does not successfully pass the assessment and interview stages.</p>
+
+            <button type="submit">Proceed to Payment</button>
+        </form>
+
+    </div>
+</section>
+
+<script>
+// GET JOB FROM URL
+const params = new URLSearchParams(window.location.search);
+const job = params.get("title");
+
+document.getElementById("jobTitle").innerText = job;
+
+// JOB DATA
+const jobs = {
+    "Cashier": {
+        about: "Responsible for handling customer transactions efficiently.",
+        requirements: ["KCSE Certificate", "Basic math skills", "Customer service"],
+        benefits: ["Work experience", "Retail training", "Growth opportunities"]
+    },
+    "Store Attendant": {
+        about: "Assist customers and manage shelves.",
+        requirements: ["Good communication", "Team player"],
+        benefits: ["Flexible hours", "Retail experience"]
+    },
+    "IT Support": {
+        about: "Maintain systems and troubleshoot technical issues.",
+        requirements: ["ICT Diploma", "Basic networking"],
+        benefits: ["Tech exposure", "Career growth"]
+    },
+    "Clerks": {
+        about: "Handle administrative and office tasks.",
+        requirements: ["Computer skills", "Organization"],
+        benefits: ["Office experience"]
+    },
+    "Casual Workers": {
+        about: "Assist in various operational tasks.",
+        requirements: ["Hardworking", "Flexible"],
+        benefits: ["Daily pay", "Experience"]
+    },
+    "Riders": {
+        about: "Deliver goods to customers.",
+        requirements: ["Valid license", "Motorbike"],
+        benefits: ["Delivery experience"]
+    },
+    "Cleaners": {
+        about: "Maintain hygiene and cleanliness.",
+        requirements: ["Attention to detail"],
+        benefits: ["Stable job"]
+    },
+    "Warehouse Assistant": {
+        about: "Support warehouse operations.",
+        requirements: ["Physically fit", "Inventory knowledge"],
+        benefits: ["Logistics experience"]
+    }
+};
+
+// LOAD DATA
+const data = jobs[job];
+
+document.getElementById("about").innerText = data.about;
+
+data.requirements.forEach(item => {
+    let li = document.createElement("li");
+    li.innerText = item;
+    document.getElementById("requirements").appendChild(li);
+});
+
+data.benefits.forEach(item => {
+    let li = document.createElement("li");
+    li.innerText = item;
+    document.getElementById("benefits").appendChild(li);
+});
+
+// PAYSTACK PAYMENT
+function submitForm(e) {
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+
+    let handler = PaystackPop.setup({
+        key: 'pk_live_70b555805bceb73c325870d722338ee8d8bf99a4', // 🔑 replace this
+        email: email,
+        amount: 30000, // KSh 300
+        currency: "KES",
+
+        ref: 'JOB_' + Math.floor((Math.random() * 1000000000) + 1),
+
+        callback: function(response) {
+            alert("Payment successful! Ref: " + response.reference);
+            window.location.href = "success.html";
+        },
+
+        onClose: function() {
+            alert("Payment cancelled");
+        }
+    });
+
+    handler.openIframe();
+}
+</script>
+
+</body>
+</html>
